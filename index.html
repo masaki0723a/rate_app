@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#3b3b3b">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>通貨換算</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js?v=2" defer></script>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>
+    :root { --pad: 14px; --gap: 14px; --radius: 14px; }
+    body{
+      font-family: -apple-system, system-ui, Segoe UI, Roboto, sans-serif;
+      margin: 0;
+      background:#f2f2f2;
+      color:#111;
+    }
+    header{
+      position: sticky; top:0;
+      background:#3b3b3b;
+      color:#fff;
+      padding: 12px 14px;
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    header .title{ font-size:20px; font-weight:700; }
+    header .btns{ display:flex; gap:10px; align-items:center; }
+    button{
+      appearance:none;
+      border:0;
+      background: transparent;
+      color:#fff;
+      font-size:18px;
+      padding:10px 12px;
+      border-radius: 10px;
+    }
+    button:active{ background: rgba(255,255,255,.12); }
+
+    main{ padding: var(--pad); }
+
+    .row{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gap);
+      margin: 12px 0;
+    }
+
+    .box{
+      background:#fff;
+      border: 1px solid #ddd;
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      min-height: 56px;
+      display:flex; align-items:center;
+    }
+
+    select, input{
+      width: 100%;
+      border:0;
+      outline: none;
+      font-size: 22px;
+      background: transparent;
+    }
+
+    select{
+      font-weight:700;
+      appearance: none;
+      -webkit-appearance:none;
+    }
+
+    input{
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .muted{
+      margin-top: 10px;
+      font-size: 12px;
+      color:#666;
+      line-height:1.4;
+    }
+    .muted a{ color: inherit; }
+    .statusline{ margin-top: 8px; }
+    .warn{ color:#b00020; }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="title">通貨換算</div>
+  <div class="btns">
+    <button id="btnRefresh" title="更新">⟳</button>
+  </div>
+</header>
+
+<main>
+  <div id="rows"></div>
+
+  <div class="muted statusline" id="status">未取得</div>
+  <div class="muted">
+    Rates by Exchange Rate API:
+    <a href="https://www.exchangerate-api.com" target="_blank" rel="noreferrer">exchangerate-api.com</a>
+  </div>
+</main>
+
+<div class="modalBackdrop" id="curModal">
+  <div class="modal">
+    <div class="modalHeader">
+      <div class="title">選択</div>
+      <div class="headerBtns">
+        <button id="btnModalClose">✕</button>
+      </div>
+    </div>
+    <div class="modalBody">
+      <input class="searchBox" id="curSearch" placeholder="検索" />
+      <div class="list" id="curList"></div>
+      <div class="muted">☆でお気に入り（上に固定）</div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
